@@ -1,0 +1,10 @@
+node_modules/
+.cache/
+.tmp/
+tools/media/node_modules/
+.DS_Store
+*.log
+.agents/
+media/audio/
+media/scenes/
+artifacts/video-check/
