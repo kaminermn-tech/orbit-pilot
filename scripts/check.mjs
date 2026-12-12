@@ -9,7 +9,7 @@ const warns = []
 
 function walk(dir, acc = []) {
   for (const name of readdirSync(dir)) {
-    if (['node_modules', '.git', '.cache', '.tmp'].includes(name)) continue
+    if (['node_modules', '.git', '.cache', '.tmp', '.tools', '.config'].includes(name)) continue
     const p = join(dir, name)
     const s = statSync(p)
     if (s.isDirectory()) walk(p, acc)
