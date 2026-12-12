@@ -8,3 +8,5 @@ tools/media/node_modules/
 media/audio/
 media/scenes/
 artifacts/video-check/
+.config/
+.tools/
