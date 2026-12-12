@@ -2,34 +2,42 @@
 
 > Демонстрационный проект. Продукт «Orbit», метрики, кейсы и адрес `hello@example.com`
 > вымышлены; репозиторий показывает конвейер «лендинг → дизайн → дек → видео».
+> Всё содержимое двуязычное: русский и английский.
 
-Демонстрационный проект: один продукт — четыре формата. Лендинг, дизайн-система, питч-дек
-и видео с озвучкой собираются из одного источника правды и версионируются в GitHub.
+**Живой лендинг:** [kaminermn-tech.github.io/orbit-pilot](https://kaminermn-tech.github.io/orbit-pilot/) ·
+[English version](https://kaminermn-tech.github.io/orbit-pilot/en/)
 
 ## Что внутри
 
 | Путь | Что это |
 |---|---|
-| `apps/landing/` | Лендинг: HTML + CSS, без сборки |
+| `apps/landing/` | Лендинг RU: HTML + CSS, без сборки |
+| `apps/landing/en/` | Лендинг EN, общий `styles.css` |
 | `design/DESIGN.md` | Дизайн-контекст для агентов (токены, правила, запреты) |
 | `docs/design-system/orbit/` | MASTER.md из UI UX Pro Max |
-| `scripts/build-deck.py` | Генератор дека PPTX (python-pptx) |
+| `scripts/build-deck.py` | Генератор дека PPTX на двух языках (python-pptx) |
 | `scripts/build-video.mjs` | Сборка ролика: кадры + `say` + `ffmpeg` |
 | `artifacts/` | Готовые PPTX, PDF, MP4, SRT и скриншоты |
 | `.dsh/skills/` | Наши и вендоренные скилы (с `VENDOR.md` и пином commit) |
-| `.agents/skills/` | UI UX Pro Max, установленный CLI |
+| `.agents/skills/` | UI UX Pro Max, устанавливается `scripts/setup.sh` |
 
 ## Быстрый старт
 
 ```bash
 # лендинг
-open apps/landing/index.html
+open apps/landing/index.html          # RU
+open apps/landing/en/index.html       # EN
 
-# дек
+# деки (оба языка)
 python3 scripts/build-deck.py
 
-# видео (нужен tools/media/node_modules/ffmpeg-static)
+# видео RU
 node scripts/build-video.mjs
+
+# видео EN
+SCENES=media/scenes.en.json WORK=media/scenes-en AUDIO=media/audio-en \
+OUT=artifacts/orbit-pitch-en.mp4 SRT=artifacts/orbit-pitch-en.srt \
+VOICE=Samantha RATE=175 node scripts/build-video.mjs
 
 # проверки
 node scripts/check.mjs
@@ -47,11 +55,13 @@ node scripts/check.mjs
 
 ## Артефакты пилота
 
-- `artifacts/orbit-pitch.pptx` — редактируемый дек, 6 слайдов 16:9
-- `artifacts/orbit-pitch.pdf` — версия для отправки
-- `artifacts/orbit-pitch.mp4` — ролик 62 с, 1920×1080, AAC-стерео
-- `artifacts/orbit-pitch.srt` — субтитры
-- `artifacts/screens/` — лендинг на 1440 / 768 / 375
+| Файл | Что это |
+|---|---|
+| `artifacts/orbit-pitch.pptx` / `-en.pptx` | Редактируемый дек, 6 слайдов 16:9 |
+| `artifacts/orbit-pitch.pdf` / `-en.pdf` | Версии для отправки |
+| `artifacts/orbit-pitch.mp4` / `-en.mp4` | Ролик ~60 с, 1920×1080, AAC-стерео |
+| `artifacts/orbit-pitch.srt` / `-en.srt` | Субтитры |
+| `artifacts/screens/ru-*.png`, `en-*.png` | Лендинг на 1440 / 768 / 375 |
 
 ## Лицензии
 

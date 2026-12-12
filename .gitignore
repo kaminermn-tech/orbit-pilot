@@ -10,3 +10,5 @@ media/scenes/
 artifacts/video-check/
 .config/
 .tools/
+media/audio-*/
+media/scenes-*/

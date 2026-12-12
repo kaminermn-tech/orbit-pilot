@@ -1,0 +1,47 @@
+1
+00:00:00,150 --> 00:00:02,324
+Orbit is a digital product studio.
+
+2
+00:00:02,324 --> 00:00:09,465
+We design and build apps, design systems and launch materials: a business plan, a presentation and a voiced video.
+
+3
+00:00:10,315 --> 00:00:16,149
+Launch usually falls apart: one team builds the product, another designs it, a third writes the deck.
+
+4
+00:00:16,149 --> 00:00:21,082
+The numbers in the plan stop matching the deck, and the video goes stale on release day.
+
+5
+00:00:21,932 --> 00:00:27,675
+We cover four practices: the app, the design system, the business plan and the launch materials.
+
+6
+00:00:27,675 --> 00:00:30,515
+Everything is built from a single source of truth.
+
+7
+00:00:31,365 --> 00:00:35,476
+The work runs in four phases: frame, skeleton, build, launch.
+
+8
+00:00:35,476 --> 00:00:40,179
+Between the phases there are gates — a criterion for honestly saying no.
+
+9
+00:00:41,029 --> 00:00:47,750
+What you keep is a working app, a design system, a three-scenario financial model and launch materials.
+
+10
+00:00:47,750 --> 00:00:49,623
+Time to MVP is about six weeks.
+
+11
+00:00:50,473 --> 00:00:53,897
+If you have a product that is ready to launch, write to us.
+
+12
+00:00:53,897 --> 00:00:56,416
+Thirty minutes to see if we fit your timeline.

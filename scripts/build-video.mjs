@@ -9,14 +9,20 @@ import { resolve as pathResolve } from 'node:path'
 const require = createRequire(import.meta.url)
 const ffmpeg = require(pathResolve('tools/media/node_modules/ffmpeg-static'))
 
-const scenes = JSON.parse(readFileSync('media/scenes.json', 'utf8'))
+const SCENES = process.env.SCENES ?? 'media/scenes.json'
+const WORK = process.env.WORK ?? 'media/scenes'
+const AUDIO = process.env.AUDIO ?? 'media/audio'
+const OUT = process.env.OUT ?? 'artifacts/orbit-pitch.mp4'
+const SRT = process.env.SRT ?? 'artifacts/orbit-pitch.srt'
+
+const scenes = JSON.parse(readFileSync(SCENES, 'utf8'))
 const VOICE = process.env.VOICE ?? 'Milena'
 const RATE = process.env.RATE ?? '178'
 const TAIL = 0.7
 const FPS = 30
 
-mkdirSync('media/audio', { recursive: true })
-mkdirSync('media/scenes', { recursive: true })
+mkdirSync(AUDIO, { recursive: true })
+mkdirSync(WORK, { recursive: true })
 
 function run(cmd, args) {
   execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] })
@@ -34,13 +40,13 @@ let t = 0
 const list = []
 
 for (const [i, scene] of scenes.entries()) {
-  const wav = `media/audio/${scene.id}.aiff`
+  const wav = `${AUDIO}/${scene.id}.aiff`
   if (!existsSync(wav) || process.env.FORCE) {
     run('say', ['-v', VOICE, '-r', RATE, '-o', wav, scene.text])
   }
   const ad = audioDuration(wav)
   const dur = ad + TAIL
-  const out = `media/scenes/${scene.id}.mp4`
+  const out = `${WORK}/${scene.id}.mp4`
 
   const vf = [
     'scale=1920:1080:force_original_aspect_ratio=decrease',
@@ -89,12 +95,12 @@ function stamp(sec) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms).padStart(3, '0')}`
 }
 
-writeFileSync('media/scenes/list.txt', list.join('\n') + '\n')
-writeFileSync('artifacts/orbit-pitch.srt', srt.join('\n'))
+writeFileSync(`${WORK}/list.txt`, list.join('\n') + '\n')
+writeFileSync(SRT, srt.join('\n'))
 
 run(ffmpeg, [
-  '-y', '-f', 'concat', '-safe', '0', '-i', 'media/scenes/list.txt',
-  '-c', 'copy', '-movflags', '+faststart', 'artifacts/orbit-pitch.mp4',
+  '-y', '-f', 'concat', '-safe', '0', '-i', `${WORK}/list.txt`,
+  '-c', 'copy', '-movflags', '+faststart', OUT,
 ])
 
 console.log(`video: ${t.toFixed(1)} s, scenes: ${scenes.length}`)

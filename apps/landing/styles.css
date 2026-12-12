@@ -471,3 +471,27 @@ h2 { font-size: clamp(30px, 4.4vw, 52px); font-weight: 700; }
   }
   .ticker-track { animation: none; }
 }
+
+/* ---------- language switch ---------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lang {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  padding: 7px 10px;
+  transition: background 200ms var(--ease);
+}
+.lang:hover { background: var(--pink-soft); }
+
+@media (max-width: 480px) {
+  .site-header .btn { padding: 10px 14px; font-size: 13px; }
+  .header-actions { gap: 8px; }
+}

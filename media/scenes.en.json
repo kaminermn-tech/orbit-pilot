@@ -1,0 +1,32 @@
+[
+  {
+    "id": "s01",
+    "frame": "media/frames-en/s01.png",
+    "text": "Orbit is a digital product studio. We design and build apps, design systems and launch materials: a business plan, a presentation and a voiced video."
+  },
+  {
+    "id": "s02",
+    "frame": "media/frames-en/s02.png",
+    "text": "Launch usually falls apart: one team builds the product, another designs it, a third writes the deck. The numbers in the plan stop matching the deck, and the video goes stale on release day."
+  },
+  {
+    "id": "s03",
+    "frame": "media/frames-en/s03.png",
+    "text": "We cover four practices: the app, the design system, the business plan and the launch materials. Everything is built from a single source of truth."
+  },
+  {
+    "id": "s04",
+    "frame": "media/frames-en/s04.png",
+    "text": "The work runs in four phases: frame, skeleton, build, launch. Between the phases there are gates — a criterion for honestly saying no."
+  },
+  {
+    "id": "s05",
+    "frame": "media/frames-en/s05.png",
+    "text": "What you keep is a working app, a design system, a three-scenario financial model and launch materials. Time to MVP is about six weeks."
+  },
+  {
+    "id": "s06",
+    "frame": "media/frames-en/s06.png",
+    "text": "If you have a product that is ready to launch, write to us. Thirty minutes to see if we fit your timeline."
+  }
+]

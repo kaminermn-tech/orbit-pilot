@@ -25,10 +25,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install python-pptx
-      - name: Пересборка дека
-        run: python scripts/build-deck.py
+      - name: Пересборка деков (RU + EN)
+        run: python scripts/build-deck.py ru en
       - uses: actions/upload-artifact@v7
         with:
           name: orbit-pitch
-          path: artifacts/orbit-pitch.pptx
+          path: artifacts/orbit-pitch*.pptx
           if-no-files-found: error
